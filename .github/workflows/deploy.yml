@@ -56,3 +56,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Tell Bing and the other IndexNow engines the public pages changed (live repo only).
+      # The key is the 32-hex .txt in public/. A failed ping never fails the deploy.
+      - name: IndexNow ping (live deploy only)
+        if: ${{ vars.VITE_BASE == '' }}
+        continue-on-error: true
+        env:
+          KEY: cf37d251c13e4972b26d63ac403e2d81
+          SITE: https://www.doors-properties.com
+        run: |
+          sleep 45
+          curl -s -o /dev/null -w 'key file %{http_code}\n' "$SITE/$KEY.txt"
+          body=$(printf '{"host":"www.doors-properties.com","key":"%s","keyLocation":"%s/%s.txt","urlList":["%s/","%s/register/","%s/legal/"]}' "$KEY" "$SITE" "$KEY" "$SITE" "$SITE" "$SITE")
+          curl -s -w '\nIndexNow %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d "$body" https://api.indexnow.org/indexnow
