@@ -19,7 +19,7 @@ import { resetConsent } from '@/lib/consent';
  * something new, this page changes in the same commit.
  */
 const Legal: React.FC = () => {
-  useSeo({ title: 'Privacy, POPIA and Legal | DOORS', description: 'How DOORS handles your information under POPIA, the cookies this site sets, who processes your data, our PPRA registration and Fidelity Fund Certificate, and the terms of using this site.', path: '/legal' });
+  useSeo({ title: 'Privacy, POPIA and Legal | DOORS', description: 'How DOORS handles your information under POPIA, the cookies this site sets, who processes your data, our PPRA registration and FFC, and the terms of using this site.', path: '/legal' });
 
   return (
     <div className="min-h-screen bg-[#F8F6F3] text-[#2C2C2C]">

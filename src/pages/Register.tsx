@@ -9,7 +9,7 @@ const inputClass =
   'w-full bg-transparent border-b border-[#2C2C2C]/20 py-3 text-[#2C2C2C] placeholder-[#2C2C2C]/40 focus:border-[#C9A961] focus:outline-none transition-colors text-sm';
 
 const Register: React.FC = () => {
-  useSeo({ title: 'Register with DOORS | Garden Route Property', description: 'Tell DOORS what you are looking for, or that you are considering a sale. We match buyers to homes across the Garden Route corridor and hold every detail in confidence.', path: '/register' });
+  useSeo({ title: 'Register with DOORS | Garden Route Property', description: 'Tell DOORS what you are looking for, or that you are considering a sale. We match buyers to homes across the Garden Route and hold every detail in confidence.', path: '/register' });
 
   const [kind, setKind] = useState<'buyer' | 'seller'>('buyer');
   const [name, setName] = useState('');

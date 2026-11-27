@@ -1,9 +1,9 @@
 # DOORS Properties
 
-> A private property brokerage for the Garden Route's most exceptional homes, in
-> South Africa's Western Cape. DOORS does not advertise its mandates: homes are
-> sold quietly and shown to a known circle of registered buyers, and a buyer is
-> introduced to a home rather than sent a listing.
+> A Garden Route practice for distinctive property, in South Africa's Western Cape,
+> where the owner decides how the home meets its market and has that decision in
+> writing. Private, limited or open: the route to market is agreed with the owner
+> before anything begins, set out in writing, and reviewed.
 
 ## Facts
 
@@ -11,31 +11,38 @@
 - Registered with the Property Practitioners Regulatory Authority (PPRA), South Africa
 - Fidelity Fund Certificate: 202614020700000
 - Based in George, Western Cape, South Africa
-- Area served: the Garden Route, from Mossel Bay through George, Wilderness and
-  Knysna to Plettenberg Bay, including Herolds Bay
-- Telephone: +27 82 458 3334
-- Website: https://www.doors-properties.com
+- Area served: the Garden Route corridor, from Mossel Bay through George, Wilderness
+  and Knysna to Plettenberg Bay, including Herolds Bay
+- Telephone: 082 458 3334 (+27 82 458 3334)
+- Email: admin@doors-properties.com
+- Website: https://www.doors-properties.com/
 
 ## How it works
 
-- **For buyers.** Register and describe what you are looking for. Homes that match
-  are introduced privately. Nothing is published publicly.
-- **For sellers.** A mandate with DOORS means no board on the verge, no public show
-  days, and no advertising unless the seller asks for it. The home is shown to a
-  known circle.
-- **Advisory, not sales.** DOORS counsels a small number of clients personally
-  rather than running volume.
+- **For sellers.** Some sales are best handled privately; others deserve the widest
+  audience the property can hold. A private approach to a small number of suitable
+  buyers, a selective release, or a full open-market campaign. The owner sees the
+  trade-off first, what they will not have published is recorded at the outset, and
+  the plan is in writing with a date to review it. An openly marketed home gets the
+  same care, presentation and reporting as a private one.
+- **For buyers.** Register your brief. DOORS keeps it on record and makes contact if
+  a home that suits it comes in.
+- **A considered collection.** A small number of homes, each taken because DOORS can
+  genuinely add something. Counsel that is honest, numerate and grounded in this
+  stretch of coast.
 
 ## Important
 
-The six homes shown on the website are an **architectural showcase** - renders that
-illustrate the calibre of home DOORS is built to represent. They are not active
-mandates and are not for sale. Real mandates are published separately and are
-labelled as such.
+The homes shown on the website are an **architectural showcase**: illustrations of
+the standard DOORS represents along the Garden Route. They are not available to view
+or purchase. Real mandates appear on the site when their owners have agreed to open
+marketing, and are held back when they have not.
 
 ## Pages
 
-- [Home](https://www.doors-properties.com/): who DOORS is, how introductions work, the
-  architectural showcase, the region, and the seller proposition.
-- [Register](https://www.doors-properties.com/register): buyer registration.
-- [Privacy and legal](https://www.doors-properties.com/legal): POPIA handling and terms.
+- [Home](https://www.doors-properties.com/): the DOORS approach, the architectural
+  showcase, the Garden Route corridor, and the route to market for sellers.
+- [Register](https://www.doors-properties.com/register/): register a buying brief, or
+  tell DOORS you are considering a sale.
+- [Privacy and legal](https://www.doors-properties.com/legal/): POPIA, cookies, PPRA
+  registration and Fidelity Fund Certificates, and terms.

@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Garden Route Estate Agents | DOORS</title>
-    <meta name="description" content="Selling a distinctive Garden Route home? DOORS agrees the route to market with you, private, limited or open, and represents it to that standard. Mossel Bay to Plettenberg Bay." />
+    <meta name="description" content="Selling a distinctive Garden Route home? DOORS agrees the route to market with you, private, limited or open, and represents it to that standard." />
     <!-- Playfair Display and Montserrat are SELF-HOSTED, in src/fonts.css. The
          Google Fonts stylesheet used to be linked here, which meant every visitor's
          IP reached Google before they had agreed to anything and before a single
@@ -39,19 +39,22 @@
     <meta name="twitter:image" content="https://www.doors-properties.com/images/bluehour-home-dusk.jpg" />
 
     <!--
-      Structured data. This is the half of the page an AI crawler can actually read:
-      GPTBot, ClaudeBot and PerplexityBot do not execute JavaScript, so without this
-      block the whole site is a title and one sentence to them.
-      Every fact here is evidenced. The FFC number and the statutory wording are
-      C Dreyer's own, 12/08/2026. No street address is published, because DOORS has
-      not given us one and the office we share is not theirs to claim.
+      The SITE graph, on every page: one Organization, one WebSite. Each public page's
+      own WebPage node is added at build by scripts/prerender.mjs, which writes it into
+      that page's served HTML. Every fact here is visible on the site (the footer shows
+      George and the FFC, in C Dreyer's statutory wording of 12/08/2026). The phone is
+      added by the prerender only on pages that show it.
+      Organization, not RealEstateAgent: a LocalBusiness type needs a street address and
+      hours shown on the site, and DOORS shows neither (craft-schema, 27/11/2026). No
+      priceRange (it was "$$$$", on no page), no FAQPage (no FAQ is shown on any page),
+      no nested PPRA organisation (a second organisation node).
     -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "RealEstateAgent",
+      "@type": "Organization",
       "@id": "https://www.doors-properties.com/#organisation",
       "name": "DOORS Properties",
       "legalName": "DOORS (PTY) LTD",
@@ -59,10 +62,13 @@
       "slogan": "The Key to Extraordinary",
       "description": "DOORS represents distinctive homes along the Garden Route, from Mossel Bay to Plettenberg Bay. An owner selling through DOORS agrees the route to market first - private, limited or open - understands the trade-off before committing, and has the plan in writing with a date to review it.",
       "url": "https://www.doors-properties.com/",
-      "logo": "https://www.doors-properties.com/logo/doors-gold.svg",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.doors-properties.com/logo/doors-logo-onyx-512.png",
+        "width": 512,
+        "height": 512
+      },
       "image": "https://www.doors-properties.com/images/bluehour-home-dusk.jpg",
-      "telephone": "+27824583334",
-      "priceRange": "$$$$",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "George",
@@ -75,20 +81,12 @@
           "name": "Garden Route"
         },
         {
-          "@type": "City",
+          "@type": "Place",
           "name": "Mossel Bay"
         },
         {
-          "@type": "City",
+          "@type": "Place",
           "name": "George"
-        },
-        {
-          "@type": "City",
-          "name": "Knysna"
-        },
-        {
-          "@type": "City",
-          "name": "Plettenberg Bay"
         },
         {
           "@type": "Place",
@@ -97,6 +95,14 @@
         {
           "@type": "Place",
           "name": "Herolds Bay"
+        },
+        {
+          "@type": "Place",
+          "name": "Knysna"
+        },
+        {
+          "@type": "Place",
+          "name": "Plettenberg Bay"
         }
       ],
       "knowsLanguage": [
@@ -106,11 +112,6 @@
         "@type": "PropertyValue",
         "name": "PPRA Fidelity Fund Certificate",
         "value": "202614020700000"
-      },
-      "memberOf": {
-        "@type": "Organization",
-        "name": "Property Practitioners Regulatory Authority",
-        "alternateName": "PPRA"
       }
     },
     {
@@ -122,65 +123,6 @@
       "publisher": {
         "@id": "https://www.doors-properties.com/#organisation"
       }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.doors-properties.com/#webpage",
-      "url": "https://www.doors-properties.com/",
-      "name": "Garden Route Estate Agents | DOORS",
-      "isPartOf": {
-        "@id": "https://www.doors-properties.com/#website"
-      },
-      "about": {
-        "@id": "https://www.doors-properties.com/#organisation"
-      },
-      "inLanguage": "en-ZA"
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.doors-properties.com/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Where does DOORS Properties operate?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "DOORS operates along the Garden Route in South Africa's Western Cape, from Mossel Bay through George, Wilderness and Knysna to Plettenberg Bay."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does DOORS market properties privately or openly?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Both. An owner selling through DOORS decides which, and decides it knowing what each route reaches and what it asks of their privacy. DOORS calls this Informed Exposure: a private introduction to matched buyers, a selective release, or a full open-market campaign, agreed before anything begins, set out in writing, and reviewed on a date fixed at the outset."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I see the homes DOORS represents?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Openly marketed mandates appear on the DOORS website. Where an owner has asked for a restricted mandate, that home is shown only to registered buyers whose brief matches it, so it is worth registering and describing what you are looking for."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What kinds of property does DOORS represent?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Distinctive upper-market residential property along the Garden Route is the main focus, and there is no minimum price at which DOORS will consider a home. Industrial, commercial and agricultural mandates are taken selectively where the brief suits, and DOORS also works with developers on marketing partnerships, particularly sole-agency appointments."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is DOORS Properties registered with the PPRA?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. DOORS (PTY) LTD trading as DOORS Properties is registered with South Africa's Property Practitioners Regulatory Authority under Fidelity Fund Certificate 202614020700000."
-          }
-        }
-      ]
     }
   ]
 }
