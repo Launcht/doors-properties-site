@@ -88,6 +88,7 @@ const Hero: React.FC<Props> = ({ onSeller }) => {
 
       <style>{`
         @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        .intro-played [class*='animate-[fadeIn'] { animation: none !important; }
         @keyframes scrollDot { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
       `}</style>
     </section>
