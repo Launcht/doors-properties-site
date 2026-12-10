@@ -39,21 +39,17 @@ Deno.serve(async (req) => {
 
     if (!user) return json({ error: 'not_authenticated' }, 401);
 
-    // Resolve team membership (match on user_id OR email so a member added by
-    // email before signing up is still recognised).
+    // Resolve team membership on the signed-in account ONLY. Matching on email let anyone who
+    // signed up with a listed address claim that row, and sign-up does not prove the address
+    // (Kamb launch gate INC-01, 10/12/2026). A row is linked to an account when it is added.
     const { data: teamRow } = await admin
       .from('doors_team')
       .select('*')
-      .or(`user_id.eq.${user.id},email.eq.${user.email}`)
+      .eq('user_id', user.id)
       .maybeSingle();
 
     const isTeam = !!teamRow;
     const isAdmin = teamRow?.role === 'admin';
-
-    // Backfill user_id the first time a member added by email signs in.
-    if (teamRow && !teamRow.user_id) {
-      await admin.from('doors_team').update({ user_id: user.id }).eq('id', teamRow.id);
-    }
 
     if (action === 'whoami') return json({ is_team: isTeam });
 
@@ -192,8 +188,20 @@ Deno.serve(async (req) => {
 
       case 'add_team': {
         requireAdmin();
+        // The person creates their account first (Create Account on the site); the admin then
+        // adds them, and the row is linked to that account here, never claimed later by email.
+        const wanted = String(payload.email ?? '').trim().toLowerCase();
+        if (!wanted) return json({ error: 'email_required' }, 400);
+        let account: { id: string } | null = null;
+        for (let page = 1; page <= 20 && !account; page++) {
+          const { data: list, error: listErr } = await admin.auth.admin.listUsers({ page, perPage: 200 });
+          if (listErr) return json({ error: listErr.message }, 500);
+          account = list.users.find((u) => (u.email ?? '').toLowerCase() === wanted) ?? null;
+          if (list.users.length < 200) break;
+        }
+        if (!account) return json({ error: 'No account uses that email yet. Ask them to create an account on the site first, then add them.' }, 400);
         const { error } = await admin.from('doors_team').insert({
-          email: payload.email, full_name: payload.full_name ?? null, role: payload.role ?? 'agent',
+          email: wanted, user_id: account.id, full_name: payload.full_name ?? null, role: payload.role ?? 'agent',
         });
         if (error) return json({ error: error.message }, 400);
         return json({ ok: true });
