@@ -27,6 +27,7 @@ const SignIn: React.FC = () => {
   const [smsOptIn, setSmsOptIn] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
 
   const route = async () => {
     const { data } = await engine<{ is_team: boolean }>('whoami');
@@ -43,6 +44,7 @@ const SignIn: React.FC = () => {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setNotice('');
     // Preview mode: no credentials required - clicking Sign In takes you in.
     setBusy(true);
     try {
@@ -51,8 +53,14 @@ const SignIn: React.FC = () => {
         if (error) { setError(error); return; }
         await route();
       } else {
-        const { error } = await signUp(email, password, { full_name: name, phone });
+        const { error, needsConfirmation } = await signUp(email, password, { full_name: name, phone });
         if (error) { setError(error); return; }
+        if (needsConfirmation) {
+          await captureLead({ kind: 'buyer', name, email, phone, source: 'signin-register' });
+          setMode('signin');
+          setNotice('Check your email and open the link to confirm your account, then sign in.');
+          return;
+        }
         // A team member registering their own login is not a buyer enquiry. Only a
         // positive answer from the engine skips the record, so a failed check still saves it.
         const { data } = await engine<{ is_team: boolean }>('whoami');
@@ -120,6 +128,7 @@ const SignIn: React.FC = () => {
           )}
 
           {error && <p className="text-red-400/80 text-xs">{error}</p>}
+          {notice && <p className="text-gold text-xs">{notice}</p>}
 
           <button
             type="submit"

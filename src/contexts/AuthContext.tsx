@@ -17,7 +17,7 @@ interface AuthContextType {
   session: Session | null;
   profile: Profile | null;
   loading: boolean;
-  signUp: (email: string, password: string, meta: Profile) => Promise<{ error?: string }>;
+  signUp: (email: string, password: string, meta: Profile) => Promise<{ error?: string; needsConfirmation?: boolean }>;
   signIn: (email: string, password: string) => Promise<{ error?: string }>;
   signOut: () => Promise<void>;
   updateProfile: (patch: Profile) => Promise<{ error?: string }>;
@@ -36,9 +36,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const loadProfile = useCallback(async (uid: string) => {
-    const { data } = await supabase.from('profiles').select('*').eq('id', uid).maybeSingle();
-    setProfile(data ?? null);
+  // A buyer who confirms their email signs in for the first time with no profile row yet: the
+  // details they gave at sign-up travel in their account's metadata and are saved here.
+  const loadProfile = useCallback(async (u: User) => {
+    const { data, error: readError } = await supabase.from('profiles').select('*').eq('id', u.id).maybeSingle();
+    if (data) { setProfile(data); return; }
+    if (readError) { setProfile(null); return; } // a failed read is not a missing row: never overwrite
+    const meta = (u.user_metadata ?? {}) as Profile;
+    const fields: (keyof Profile)[] = ['full_name', 'phone', 'budget_band', 'area_interest'];
+    const fromSignUp = Object.fromEntries(fields.filter((k) => meta[k]).map((k) => [k, meta[k]])) as Profile;
+    // Insert only if still missing, so an existing brief is never replaced by sign-up details.
+    const { error } = await supabase
+      .from('profiles')
+      .upsert({ id: u.id, email: u.email, ...fromSignUp }, { onConflict: 'id', ignoreDuplicates: true });
+    if (error) { setProfile(null); return; }
+    const { data: row } = await supabase.from('profiles').select('*').eq('id', u.id).maybeSingle();
+    setProfile(row ?? fromSignUp);
   }, []);
 
   useEffect(() => {
@@ -47,14 +60,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!active) return;
       setSession(data.session);
       setUser(data.session?.user ?? null);
-      if (data.session?.user) loadProfile(data.session.user.id);
+      if (data.session?.user) loadProfile(data.session.user);
       setLoading(false);
     });
 
     const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
       setSession(s);
       setUser(s?.user ?? null);
-      if (s?.user) loadProfile(s.user.id);
+      if (s?.user) loadProfile(s.user);
       else setProfile(null);
     });
 
@@ -70,8 +83,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signUp = async (email: string, password: string, meta: Profile) => {
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: meta,
+        emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}/signin`,
+      },
+    });
     if (error) return { error: error.message };
+    // With email confirmation on there is no session until the link is clicked.
+    if (!data.session) return { needsConfirmation: true };
     const uid = data.user?.id;
     if (uid) {
       await supabase.from('profiles').upsert({ id: uid, email, ...meta });
@@ -98,7 +120,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const refreshProfile = async () => {
-    if (user) await loadProfile(user.id);
+    if (user) await loadProfile(user);
   };
 
   return (

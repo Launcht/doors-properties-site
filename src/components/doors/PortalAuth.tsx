@@ -22,10 +22,12 @@ const PortalAuth: React.FC = () => {
   const [smsOptIn, setSmsOptIn] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setNotice('');
     // Preview mode: no credentials required - clicking Sign In takes you in.
     setBusy(true);
     try {
@@ -33,7 +35,7 @@ const PortalAuth: React.FC = () => {
         const { error } = await signIn(email, password);
         if (error) setError(error);
       } else {
-        const { error } = await signUp(email, password, {
+        const { error, needsConfirmation } = await signUp(email, password, {
           full_name: name,
           phone,
           budget_band: budget,
@@ -41,6 +43,10 @@ const PortalAuth: React.FC = () => {
         });
         if (error) {
           setError(error);
+        } else if (needsConfirmation) {
+          await captureLead({ kind: 'buyer', name, email, phone, budget_band: budget, area_interest: area, source: 'portal-signup' });
+          setMode('signin');
+          setNotice('Check your email and open the link to confirm your account, then sign in.');
         } else {
           // A team member registering their own login is not a buyer enquiry. Only a
           // positive answer from the engine skips the record, so a failed check still saves it.
@@ -135,6 +141,7 @@ const PortalAuth: React.FC = () => {
               )}
 
               {error && <p className="text-red-700/80 text-xs">{error}</p>}
+              {notice && <p className="text-[#8a6d2f] text-xs">{notice}</p>}
 
               <button
                 type="submit"
